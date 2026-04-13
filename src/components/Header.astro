@@ -5,12 +5,17 @@ import { SITE_TITLE } from '../consts';
 
 <header>
 <nav>
+<div class="nav-left">
 <h2><a href="/">{SITE_TITLE}</a></h2>
 <div class="internal-links">
 <HeaderLink href="/">Home</HeaderLink>
 <HeaderLink href="/blog">Blog</HeaderLink>
 <HeaderLink href="/about">About</HeaderLink>
 </div>
+</div>
+<a class="linkedin-button" href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer">
+	<img src="/likedind.svg" alt="LinkedIn" />
+</a>
 </nav>
 </header>
 <style>
@@ -36,6 +41,15 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 }
+.nav-left {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.internal-links {
+display: flex;
+gap: 0.5rem;
+}
 nav a {
 padding: 1em 0.5em;
 color: rgb(var(--gray));
@@ -50,4 +64,15 @@ text-decoration: none;
 color: rgb(var(--black));
 border-bottom-color: var(--accent);
 }
+.linkedin-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 2.6rem;
+height: 2.6rem;
+border-radius: 16px;
+margin-left: 1rem;
+transition: background 0.2s ease, transform 0.2s ease;
+}
+
 </style>
