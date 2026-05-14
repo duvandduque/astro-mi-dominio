@@ -3,33 +3,50 @@ const today = new Date();
 ---
 
 <footer>
-&copy; {today.getFullYear()} Mi portfolio personal. All rights reserved.
-<a class="cta-link secondary footer-linkedin" href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer">
-	<img src="/likedind.svg" alt="LinkedIn" />
-	<span>LinkedIn</span>
-</a>
+	<div class="footer-content">
+		<p class="copyright">&copy; {today.getFullYear()} Duvan Duque. Built with Astro & Cloudflare.</p>
+		<div class="footer-links">
+			<a href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer">LinkedIn</a>
+			<a href="/blog">Blog</a>
+			<a href="/about">About</a>
+		</div>
+	</div>
 </footer>
 <style>
 footer {
-padding: 2em 1em 6em 1em;
-background: rgba(8, 15, 29, 0.96);
-border-top: 1px solid rgba(148, 163, 184, 0.12);
-color: rgb(var(--gray));
-text-align: center;
+	padding: 3rem 1.5rem 4rem;
+	background: linear-gradient(180deg, transparent 0%, rgba(8, 15, 29, 0.6) 100%);
+	border-top: 1px solid var(--border-subtle);
 }
-footer .cta-link {
-	display: inline-flex;
+.footer-content {
+	max-width: 900px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	margin-top: 1rem;
-	gap: 0.75rem;
-	padding: 0.75rem 1rem;
-	border-radius: 999px;
-	background: rgba(124, 197, 255, 0.12);
-	border: 1px solid rgba(124, 197, 255, 0.18);
+	gap: 1.5rem;
 }
-footer .cta-link img {
-	width: 0.75rem;
-	height: 1rem;
+.copyright {
+	font-size: 0.9rem;
+	color: rgb(var(--gray));
+}
+.footer-links {
+	display: flex;
+	gap: 2rem;
+}
+.footer-links a {
+	font-size: 0.9rem;
+	color: rgb(var(--gray-light));
+	transition: color 0.2s ease;
+}
+.footer-links a:hover {
+	color: var(--accent);
+}
+@media (max-width: 480px) {
+	.footer-links {
+		gap: 1.25rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
 }
 </style>

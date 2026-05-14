@@ -6,40 +6,82 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main>
+			<!-- Hero Section -->
 			<section class="hero">
-				<p class="eyebrow">MLOps | DataOps | Platform Engineering</p>
-				<h1>Menos fricción técnica en plataformas de datos.</h1>
+				<span class="eyebrow">
+					<span class="eyebrow-dot"></span>
+					MLOps & Platform Engineering
+				</span>
+				<h1>Infraestructura que funciona, escala y evoluciona.</h1>
 				<p class="lead">
-					Diseño y operacionalizo infraestructuras multicloud para que modelos, pipelines y equipos trabajen con menos complejidad y más eficiencia.
+					Diseño y operacionalizo plataformas de datos multicloud para que modelos, pipelines y equipos trabajen con menos fricción y más velocidad.
 				</p>
-				<a class="cta-link" href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer">Conectar en LinkedIn</a>
+				<div class="hero-cta">
+					<a class="cta-link" href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer">
+						Conectar en LinkedIn
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+					</a>
+					<a class="cta-link secondary" href="/about">Conocer más</a>
+				</div>
 			</section>
 
-			<section class="profile">
-				<h2>Especialidades técnicas</h2>
-				<p>
-					Aporto claridad en arquitecturas de datos y ML mediante estandarización de repositorios, templates operativos y buenas prácticas CI/CD.
-				</p>
+			<!-- Skills Section -->
+			<section class="skills-section">
+				<div class="section-header">
+					<h2>Especialidades</h2>
+					<p class="section-desc">Arquitecturas de datos y ML con enfoque en producción.</p>
+				</div>
 				<div class="skills-grid">
-					<article>
+					<article class="skill-card">
+						<div class="skill-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+						</div>
 						<strong>Plataforma e Infraestructura</strong>
-						<p>Infraestructura como código con Pulumi y Terraform, despliegues en Kubernetes (GKE) y plataformas multicloud enfocadas en estabilidad y costos.</p>
+						<p>Infraestructura como código con Pulumi y Terraform, Kubernetes (GKE) y arquitecturas multicloud optimizadas para estabilidad y costos.</p>
+						<div class="skill-tags">
+							<span>Pulumi</span>
+							<span>Terraform</span>
+							<span>GKE</span>
+						</div>
 					</article>
-					<article>
+					<article class="skill-card">
+						<div class="skill-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 16v.01"/><path d="M12 12v.01"/><path d="M12 12v.01"/></svg>
+						</div>
 						<strong>Ciclo de Vida de IA/ML</strong>
-						<p>Opero modelos y agentes de IA con Vertex AI, MLOps automatizado y despliegues de LLMs que aceleran la entrega de valor.</p>
+						<p>MLOps automatizado con Vertex AI, despliegue de LLMs y modelos en producción que aceleran la entrega de valor iteratively.</p>
+						<div class="skill-tags">
+							<span>Vertex AI</span>
+							<span>MLOps</span>
+							<span>LLMs</span>
+						</div>
 					</article>
-					<article>
+					<article class="skill-card">
+						<div class="skill-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+						</div>
 						<strong>Gobernanza de Datos</strong>
-						<p>Implemento catálogos con OpenMetadata y observabilidad de costos para asegurar control, trazabilidad y continuidad operativa.</p>
+						<p>Catálogos con OpenMetadata, observabilidad de costos y estándares que aseguran control, trazabilidad y continuidad operativa.</p>
+						<div class="skill-tags">
+							<span>OpenMetadata</span>
+							<span>Data Governance</span>
+						</div>
 					</article>
+				</div>
+			</section>
+
+			<!-- Recent Blog Posts Preview -->
+			<section class="blog-preview">
+				<div class="section-header">
+					<h2>Últimos artículos</h2>
+					<a href="/blog" class="view-all">Ver todos →</a>
 				</div>
 			</section>
 
@@ -47,3 +89,119 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.hero {
+		padding: 4rem 0 3rem;
+		text-align: left;
+	}
+	.hero h1 {
+		margin-bottom: 1.5rem;
+		max-width: 32rem;
+	}
+	.hero .lead {
+		margin-bottom: 2rem;
+		max-width: 32rem;
+	}
+	.hero-cta {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.section-header {
+		margin-bottom: 2rem;
+	}
+	.section-header h2 {
+		margin-bottom: 0.5rem;
+	}
+	.section-desc {
+		color: rgb(var(--gray));
+		font-size: 1.1rem;
+	}
+	.skill-card {
+		position: relative;
+		padding: 1.75rem;
+		background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(22, 33, 55, 0.3) 100%);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-lg);
+		transition: all 0.3s ease;
+	}
+	.skill-card:hover {
+		transform: translateY(-4px);
+		border-color: var(--border-accent);
+		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), var(--glow);
+	}
+	.skill-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin-bottom: 1rem;
+		background: var(--accent-glow);
+		border-radius: var(--radius-md);
+		color: var(--accent);
+	}
+	.skill-card strong {
+		display: block;
+		margin-bottom: 0.75rem;
+		font-size: 1.15rem;
+		color: rgb(var(--black));
+	}
+	.skill-card p {
+		font-size: 0.95rem;
+		color: rgb(var(--gray));
+		line-height: 1.6;
+		margin-bottom: 1.25rem;
+	}
+	.skill-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.skill-tags span {
+		padding: 0.25rem 0.65rem;
+		background: rgba(34, 211, 238, 0.08);
+		border: 1px solid rgba(34, 211, 238, 0.15);
+		border-radius: 100px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.blog-preview .section-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.view-all {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--accent);
+	}
+	.view-all:hover {
+		text-decoration: underline;
+	}
+	.eyebrow-dot {
+		width: 6px;
+		height: 6px;
+		background: var(--accent);
+		border-radius: 50%;
+		animation: pulse 2s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.4; }
+	}
+	@media (max-width: 640px) {
+		.hero {
+			padding: 2rem 0;
+		}
+		.hero-cta {
+			flex-direction: column;
+		}
+		.hero-cta .cta-link {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+</style>

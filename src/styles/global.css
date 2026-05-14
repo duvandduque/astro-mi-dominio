@@ -1,20 +1,40 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+  Tech/SaaS Style - Modern dark theme with vibrant accents
  */
 :root {
-	--accent: #7cc5ff;
-	--accent-dark: #4da0ff;
+	/* Primary accent - vibrant cyan/blue */
+	--accent: #22d3ee;
+	--accent-dark: #06b6d4;
+	--accent-glow: rgba(34, 211, 238, 0.15);
+
+	/* Secondary accent - purple for gradients */
+	--accent-secondary: #a78bfa;
+	--accent-secondary-glow: rgba(167, 139, 250, 0.12);
+
+	/* Text colors */
 	--black: 244, 248, 255;
 	--gray: 148, 163, 184;
-	--gray-light: 226, 232, 240;
-	--gray-dark: 15, 23, 42;
+	--gray-light: 200, 210, 230;
+
+	/* Background layers */
+	--bg-deep: 2, 6, 14;
 	--bg: 8, 15, 29;
-	--surface: 18, 27, 43;
-	--surface-alt: 23, 34, 53;
-	--gray-gradient: rgba(15, 23, 42, 0.92), rgba(8, 15, 29, 1);
-	--box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+	--surface: 15, 23, 42;
+	--surface-elevated: 22, 33, 55;
+	--surface-alt: 30, 42, 65;
+
+	/* Effects */
+	--box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+	--box-shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+	--glow: 0 0 40px var(--accent-glow);
+	--border-subtle: rgba(148, 163, 184, 0.1);
+	--border-accent: rgba(34, 211, 238, 0.2);
+
+	/* Spacing */
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-xl: 28px;
 }
 @font-face {
 	font-family: "Atkinson";
@@ -35,80 +55,96 @@ body {
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: radial-gradient(circle at top, rgba(124, 197, 255, 0.12), transparent 30%), linear-gradient(180deg, rgb(var(--bg)) 0%, rgb(var(--surface)) 100%);
+	background:
+		radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent),
+		radial-gradient(ellipse 60% 40% at 100% 50%, var(--accent-secondary-glow), transparent),
+		linear-gradient(180deg, rgb(var(--bg-deep)) 0%, rgb(var(--bg)) 50%, rgb(var(--surface)) 100%);
 	background-attachment: fixed;
-	background-size: cover;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--black));
-	font-size: 20px;
-	line-height: 1.7;
+	font-size: 18px;
+	line-height: 1.65;
 }
 main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
-	background: rgba(8, 15, 29, 0.98);
-	border: 1px solid rgba(124, 197, 255, 0.12);
-	border-radius: 32px;
-	box-shadow: var(--box-shadow);
+	width: 100%;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
 }
-.hero {
-	margin: auto;
-	padding-bottom: 1.5em;
-	margin-bottom: 1.5em;
-	border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-}
-.eyebrow {
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
 	margin: 0 0 1rem 0;
-	text-transform: uppercase;
-	letter-spacing: 0.18em;
-	font-size: 0.85rem;
-	color: rgb(var(--accent));
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.75rem 0;
 	color: rgb(var(--black));
-	line-height: 1.15;
+	line-height: 1.2;
+	font-weight: 700;
+	letter-spacing: -0.02em;
 }
 h1 {
-	font-size: clamp(2.5rem, 5vw, 4rem);
+	font-size: clamp(2.5rem, 6vw, 3.75rem);
+	background: linear-gradient(135deg, rgb(var(--black)) 0%, var(--accent) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
 }
 h2 {
-	font-size: 2rem;
+	font-size: 1.75rem;
 }
 h3 {
-	font-size: 1.5rem;
+	font-size: 1.35rem;
 }
 h4 {
-	font-size: 1.25rem;
+	font-size: 1.15rem;
 }
-h5 {
-	font-size: 1.1rem;
+p {
+	margin-bottom: 1rem;
+	color: rgb(var(--gray));
+	line-height: 1.7;
 }
-strong,
-b {
+strong, b {
 	font-weight: 700;
+	color: rgb(var(--black));
 }
+
+/* Links */
 a {
 	color: var(--accent);
+	text-decoration: none;
+	transition: all 0.2s ease;
 }
 a:hover {
 	color: var(--accent-dark);
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
-p {
-	margin-bottom: 1em;
-	color: rgb(var(--gray));
-}
+
+/* Lead text */
 .lead {
-	font-size: 1.15rem;
-	max-width: 46rem;
+	font-size: 1.25rem;
+	line-height: 1.7;
+	color: rgb(var(--gray-light));
+	max-width: 56rem;
+}
+
+/* Eyebrow / Badge */
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1.25rem;
+	padding: 0.4rem 0.85rem;
+	background: var(--accent-glow);
+	border: 1px solid var(--border-accent);
+	border-radius: 100px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--accent);
 }
 .profile ul {
 	padding-left: 1.25rem;
@@ -152,26 +188,77 @@ blockquote {
 	font-size: 1.333em;
 	color: rgb(var(--black));
 }
+/* CTA Button - Tech/SaaS style */
 .cta-link {
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
-	padding: 0.95rem 1.6rem;
-	border-radius: 999px;
-	background: rgb(var(--accent));
-	color: rgb(var(--bg));
+	gap: 0.5rem;
+	padding: 0.85rem 1.75rem;
+	border-radius: 100px;
+	background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+	color: rgb(var(--bg-deep));
 	font-weight: 700;
+	font-size: 0.95rem;
 	text-decoration: none;
-	transition: transform 0.2s ease, filter 0.2s ease;
+	transition: all 0.25s ease;
+	box-shadow: 0 4px 20px rgba(34, 211, 238, 0.3);
 }
 .cta-link:hover {
-	transform: translateY(-1px);
-	filter: brightness(1.05);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 30px rgba(34, 211, 238, 0.4);
+	text-decoration: none;
+	color: rgb(var(--bg-deep));
 }
 .cta-link.secondary {
-	background: rgba(124, 197, 255, 0.14);
-	color: rgb(var(--black));
-	border: 1px solid rgba(124, 197, 255, 0.28);
+	background: transparent;
+	color: var(--accent);
+	border: 1px solid var(--border-accent);
+	box-shadow: none;
+}
+.cta-link.secondary:hover {
+	background: var(--accent-glow);
+	box-shadow: var(--glow);
+}
+
+/* Section styling */
+section {
+	margin-bottom: 4rem;
+	padding: 2rem 0;
+}
+section:last-child {
+	margin-bottom: 0;
+}
+
+/* Skills grid */
+.skills-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.25rem;
+	margin-top: 1.5rem;
+}
+.skills-grid article {
+	padding: 1.5rem;
+	background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(22, 33, 55, 0.4) 100%);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	transition: all 0.3s ease;
+}
+.skills-grid article:hover {
+	transform: translateY(-4px);
+	border-color: var(--border-accent);
+	box-shadow: var(--box-shadow-sm);
+}
+.skills-grid strong {
+	display: block;
+	margin-bottom: 0.75rem;
+	font-size: 1.1rem;
+	color: var(--accent);
+}
+.skills-grid p {
+	margin: 0;
+	font-size: 0.95rem;
+	color: rgb(var(--gray));
+	line-height: 1.6;
 }
 hr {
 	border: none;
