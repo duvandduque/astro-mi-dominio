@@ -7,6 +7,18 @@ import { getCollection } from 'astro:content';
 const recursos = (await getCollection('recursos')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'Códigos de referido de inversión',
+	itemListElement: recursos.map((r, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name: r.data.title,
+		url: new URL(`/recursos/${r.id}/`, Astro.site ?? Astro.url).href,
+	})),
+};
 ---
 
 <!doctype html>
@@ -144,6 +156,7 @@ const recursos = (await getCollection('recursos')).sort(
 				Nada de lo aquí publicado es asesoría financiera; invierte según tu propio análisis y perfil
 				de riesgo.
 			</p>
+			<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		</main>
 		<Footer />
 	</body>
