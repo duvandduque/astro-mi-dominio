@@ -31,7 +31,8 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 	];
 
-	return new Response(lines.join('\n'), {
+	// BOM para que los navegadores detecten UTF-8 aunque el header pierda el charset
+	return new Response('﻿' + lines.join('\n'), {
 		headers: { 'Content-Type': 'text/plain; charset=utf-8' },
 	});
 };
