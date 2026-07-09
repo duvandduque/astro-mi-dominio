@@ -2,7 +2,13 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const recursos = (await getCollection('recursos'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
@@ -56,10 +62,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 16v.01"/><path d="M12 12v.01"/><path d="M12 12v.01"/></svg>
 						</div>
 						<strong>Ciclo de Vida de IA/ML</strong>
-						<p>MLOps automatizado con Vertex AI, despliegue de LLMs y modelos en producción que aceleran la entrega de valor iteratively.</p>
+						<p>Aplicaciones LLM con LangChain y despliegues serverless en Cloud Run: modelos en producción que aceleran la entrega de valor de forma iterativa.</p>
 						<div class="skill-tags">
-							<span>Vertex AI</span>
-							<span>MLOps</span>
+							<span>LangChain</span>
+							<span>Cloud Run</span>
 							<span>LLMs</span>
 						</div>
 					</article>
@@ -68,22 +74,37 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
 						</div>
 						<strong>Gobernanza de Datos</strong>
-						<p>Catálogos con OpenMetadata, observabilidad de costos y estándares que aseguran control, trazabilidad y continuidad operativa.</p>
+						<p>Observabilidad de costos, catálogos de datos y estándares que aseguran control, trazabilidad y continuidad operativa.</p>
 						<div class="skill-tags">
-							<span>OpenMetadata</span>
 							<span>Data Governance</span>
+							<span>FinOps</span>
 						</div>
 					</article>
 				</div>
 			</section>
 
-			<!-- Recent Blog Posts Preview -->
-			<section class="blog-preview">
-				<div class="section-header">
-					<h2>Últimos artículos</h2>
-					<a href="/blog" class="view-all">Ver todos →</a>
-				</div>
-			</section>
+			<!-- Recursos Preview -->
+			{recursos.length > 0 && (
+				<section class="blog-preview">
+					<div class="section-header">
+						<h2>Recursos de inversión</h2>
+						<a href="/recursos" class="view-all">Ver todos →</a>
+					</div>
+					<ul class="preview-list">
+						{recursos.map((r) => (
+							<li>
+								<a class="preview-item" href={`/recursos/${r.id}/`}>
+									<div>
+										<h3>{r.data.title}</h3>
+										<p>{r.data.benefit ?? r.data.description}</p>
+									</div>
+									<span class="preview-date"><FormattedDate date={r.data.pubDate} /></span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
 
 		</main>
 		<Footer />
@@ -180,6 +201,45 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 	}
 	.view-all:hover {
 		text-decoration: underline;
+	}
+	.preview-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.preview-item {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.1rem 1.25rem;
+		background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(22, 33, 55, 0.3) 100%);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-md);
+		text-decoration: none;
+		transition: all 0.2s ease;
+	}
+	.preview-item:hover {
+		border-color: var(--border-accent);
+		transform: translateY(-2px);
+	}
+	.preview-item h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1.05rem;
+		color: rgb(var(--black));
+	}
+	.preview-item p {
+		margin: 0;
+		font-size: 0.9rem;
+		color: rgb(var(--gray));
+	}
+	.preview-date {
+		flex-shrink: 0;
+		font-size: 0.85rem;
+		color: rgb(var(--gray));
 	}
 	.eyebrow-dot {
 		width: 6px;

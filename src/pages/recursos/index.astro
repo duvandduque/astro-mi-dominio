@@ -1,0 +1,150 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const recursos = (await getCollection('recursos')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			title="Códigos de referido de inversión (2026)"
+			description="Códigos de referido y bonos de bienvenida de plataformas de inversión que uso en Colombia: tyba, Hapi y más. Guías paso a paso para reclamar cada beneficio."
+		/>
+		<style>
+			main {
+				width: 100%;
+				max-width: 1000px;
+				margin: 0 auto;
+				padding: 3rem 1.5rem;
+			}
+			.page-header {
+				margin-bottom: 3rem;
+				text-align: center;
+			}
+			.page-header h1 {
+				margin-bottom: 0.75rem;
+			}
+			.page-header p {
+				font-size: 1.1rem;
+				color: rgb(var(--gray));
+				max-width: 600px;
+				margin: 0 auto;
+			}
+			.posts-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+				gap: 1.5rem;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-card {
+				background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(22, 33, 55, 0.3) 100%);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-lg);
+				overflow: hidden;
+				transition: all 0.3s ease;
+			}
+			.post-card:hover {
+				transform: translateY(-4px);
+				border-color: var(--border-accent);
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), var(--glow);
+			}
+			.post-card a {
+				display: block;
+				text-decoration: none;
+			}
+			.post-content {
+				padding: 1.25rem;
+			}
+			.post-title {
+				margin: 0 0 0.75rem;
+				font-size: 1.15rem;
+				font-weight: 700;
+				color: rgb(var(--black));
+				line-height: 1.3;
+				transition: color 0.2s ease;
+			}
+			.post-card:hover .post-title {
+				color: var(--accent);
+			}
+			.post-category {
+				display: inline-flex;
+				align-items: center;
+				font-size: 0.85rem;
+				color: rgb(var(--gray));
+				padding: 0.25rem 0.6rem;
+				background: var(--accent-glow);
+				border-radius: 100px;
+			}
+			.post-benefit {
+				margin: 0.75rem 0 0;
+				font-size: 0.95rem;
+				font-weight: 600;
+				color: var(--accent);
+				line-height: 1.5;
+			}
+			.post-description {
+				margin: 0.75rem 0 0;
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+				line-height: 1.5;
+			}
+			.disclaimer {
+				margin-top: 3rem;
+				padding: 1rem 1.25rem;
+				font-size: 0.85rem;
+				color: rgb(var(--gray));
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-md);
+				line-height: 1.6;
+			}
+			@media (max-width: 720px) {
+				.posts-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-header">
+				<h1>Códigos de referido de inversión</h1>
+				<p>
+					Plataformas de inversión que uso desde Colombia, con sus códigos de referido y bonos de
+					bienvenida. Cada guía explica paso a paso cómo reclamar el beneficio.
+				</p>
+			</div>
+			<ul class="posts-grid">
+				{
+					recursos.map((r) => (
+						<li class="post-card">
+							<a href={`/recursos/${r.id}/`}>
+								<div class="post-content">
+									<h2 class="post-title">{r.data.title}</h2>
+									{r.data.category && <span class="post-category">{r.data.category}</span>}
+									{r.data.benefit && <p class="post-benefit">🎁 {r.data.benefit}</p>}
+									<p class="post-description">{r.data.description}</p>
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<p class="disclaimer">
+				⚠️ Los enlaces y códigos de esta sección son de referido: puedo recibir una recompensa si los
+				usas. Los beneficios descritos pueden cambiar si cada plataforma modifica sus programas.
+				Nada de lo aquí publicado es asesoría financiera; invierte según tu propio análisis y perfil
+				de riesgo.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>

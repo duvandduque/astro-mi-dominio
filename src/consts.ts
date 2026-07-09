@@ -2,4 +2,4 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = "Duvan Duque";
-export const SITE_DESCRIPTION = "Desarrollador con experiencia en Big Data, mobile apps y soluciones Cloud.";
+export const SITE_DESCRIPTION = "Ingeniero de plataforma especializado en MLOps, DataOps e infraestructura de datos multicloud.";

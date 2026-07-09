@@ -36,4 +36,5 @@ Personal blog portfolio built with Astro 5, deployed on Cloudflare Workers as a 
 
 - Focus on MLOps, DataOps, Platform Engineering topics
 - Avoid Firebase or mobile development references
-- Emphasize: infrastructure as code (Pulumi, Terraform), Kubernetes/GKE, Vertex AI, OpenMetadata, multicloud governance
+- Emphasize: infrastructure as code (Pulumi, Terraform), Kubernetes/GKE, LangChain, Cloud Run, multicloud governance
+- Do NOT mention Vertex AI or OpenMetadata

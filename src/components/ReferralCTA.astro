@@ -1,0 +1,107 @@
+---
+interface Props {
+	benefit?: string;
+	referralCode?: string;
+	referralUrl: string;
+	platform: string;
+}
+
+const { benefit, referralCode, referralUrl, platform } = Astro.props;
+---
+
+<aside class="referral-cta">
+	{benefit && <p class="benefit">🎁 {benefit}</p>}
+	{
+		referralCode && (
+			<div class="code-row">
+				<code class="referral-code" id="referral-code">{referralCode}</code>
+				<button class="copy-btn" data-code={referralCode} aria-label={`Copiar código ${referralCode}`}>
+					Copiar código
+				</button>
+			</div>
+		)
+	}
+	<a class="go-btn" href={referralUrl} target="_blank" rel="noopener sponsored">
+		Ir a {platform} →
+	</a>
+</aside>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+		btn.addEventListener('click', async () => {
+			const code = btn.dataset.code ?? '';
+			try {
+				await navigator.clipboard.writeText(code);
+				const original = btn.textContent;
+				btn.textContent = '¡Copiado!';
+				setTimeout(() => (btn.textContent = original), 2000);
+			} catch {
+				btn.textContent = code;
+			}
+		});
+	});
+</script>
+
+<style>
+	.referral-cta {
+		margin: 0 0 2.5rem;
+		padding: 1.75rem;
+		background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(22, 33, 55, 0.3) 100%);
+		border: 1px solid var(--border-accent);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--glow);
+	}
+	.benefit {
+		margin: 0 0 1.25rem;
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: rgb(var(--black));
+	}
+	.code-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+	.referral-code {
+		padding: 0.6rem 1.1rem;
+		font-size: 1.15rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		background: var(--accent-glow);
+		border: 1px dashed var(--border-accent);
+		border-radius: var(--radius-sm);
+	}
+	.copy-btn {
+		padding: 0.6rem 1.1rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: rgb(var(--black));
+		background: transparent;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-sm);
+		cursor: pointer;
+		transition: all 0.2s ease;
+	}
+	.copy-btn:hover {
+		border-color: var(--border-accent);
+		background: var(--accent-glow);
+	}
+	.referral-cta a.go-btn {
+		display: inline-block;
+		padding: 0.7rem 1.4rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: #0b1120;
+		background: var(--accent);
+		border-radius: var(--radius-sm);
+		text-decoration: none;
+		transition: all 0.2s ease;
+	}
+	.referral-cta a.go-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--glow);
+	}
+</style>

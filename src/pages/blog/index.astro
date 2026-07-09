@@ -113,7 +113,9 @@ const posts = (await getCollection('blog')).sort(
 					posts.map((post) => (
 						<li class="post-card">
 							<a href={`/blog/${post.id}/`}>
-								<img width={720} height={360} src={post.data.heroImage} alt="" loading="lazy" />
+								{post.data.heroImage && (
+									<img width={720} height={360} src={post.data.heroImage} alt={post.data.title} loading="lazy" />
+								)}
 								<div class="post-content">
 									<h2 class="post-title">{post.data.title}</h2>
 									<span class="post-date">
