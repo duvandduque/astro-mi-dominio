@@ -1,0 +1,3 @@
+# URLs del template inicial de Astro que Google alcanzó a descubrir
+/blog /recursos/ 301
+/blog/* /recursos/ 301
