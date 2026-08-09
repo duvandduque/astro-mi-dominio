@@ -18,11 +18,11 @@ faq:
     a: "Littio opera a través de Selenio S.A.S. y utiliza activos digitales (USDC, EURC, COPM) para las transacciones. No es un banco supervisado por la Superintendencia Financiera, pero cumple con protocolos de seguridad y verificación de identidad."
 ---
 
-**Respuesta rápida:** regístrate en Littio con el código **FLK8** y gana recompensas al cumplir los requisitos de la campaña (recarga, tarjeta y compras). Littio es tu cuenta global en dólares y euros con tarjeta Mastercard y rendimientos hasta 10% E.A.
+**Respuesta rápida:** el código de referido de Littio es **FLK8**. Regístrate en la app con este código al crear tu cuenta y participa en las recompensas de bienvenida. **Littio** ofrece una **cuenta global en dólares y euros** con **tarjeta Mastercard** y **rendimientos hasta 10% E.A.**
 
 ## ¿Qué es Littio?
 
-Littio es una fintech colombiana que te da una **cuenta global 360** para manejar dólares, euros y pesos colombianos, todo desde tu celular:
+Si buscas un **código de descuento Littio** o un [código de referido Littio](https://littio.co/descargar-app), regístrate con **FLK8** y accede a las **recompensas Littio 2026**. Littio es una fintech colombiana que te da una **cuenta global 360** para manejar dólares, euros y pesos colombianos, todo desde tu celular:
 
 - **Cuenta bancaria en Estados Unidos** (ACH) y **Europa** (IBAN) a tu nombre.
 - **Tarjeta Mastercard** internacional sin cuota de manejo, compatible con Google Wallet.

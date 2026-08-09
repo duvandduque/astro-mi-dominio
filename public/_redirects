@@ -1,3 +1,5 @@
-# URLs del template inicial de Astro que Google alcanzó a descubrir
-/blog /recursos/ 301
-/blog/* /recursos/ 301
+# Redirects obsoletos removidos - URLs limpias via /recursos/ y Astro routing canónico
+# /blog redirects causaban problemas de indexación en Search Console
+
+# Trailing slash normalization via Astro trailingSlash: 'always'
+# Canonical www handled via Astro site config + middleware

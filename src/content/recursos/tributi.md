@@ -20,6 +20,8 @@ faq:
 
 **Respuesta rápida:** el código de referido de Tributi es **duvanbef4**. Ingrésalo al registrarte y obtén **$30.000 de descuento** en tu primera declaración de renta. Además, si compartes tu propio código, ganas **$60.000 por cada persona** que lo use.
 
+Si buscas **cupones Tributi 2026** o un **código de descuento Tributi**, este es el lugar correcto. El código `duvanbef4` funciona como **cupón de descuento Tributi** para nuevas cuentas este año.
+
 ## ¿Qué es Tributi?
 
 Tributi es un emprendimiento colombiano que simplifica la elaboración y presentación de la **declaración de renta** para personas naturales. En vez de lidiar con formularios y jerga tributaria, la plataforma te guía con preguntas sencillas, te permite adjuntar tus documentos y genera el borrador listo para presentar ante la **DIAN**.

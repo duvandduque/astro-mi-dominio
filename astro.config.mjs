@@ -8,6 +8,7 @@ import cloudflare from "@astrojs/cloudflare";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://www.duvanduque.com",
+	trailingSlash: "always", // normalize all URLs with trailing slash
 	integrations: [mdx(), sitemap()],
 	adapter: cloudflare({
 		platformProxy: {
