@@ -1,6 +1,11 @@
 /*
   Tech/SaaS Style - Modern dark theme with vibrant accents
- */
+*/
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
 :root {
 	/* Primary accent - vibrant cyan/blue */
 	--accent: #22d3ee;
