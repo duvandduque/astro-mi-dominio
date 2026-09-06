@@ -1,6 +1,6 @@
 ---
 title: "Código de referido Littio (2026): FLK8"
-description: "Usa el código de referido de Littio FLK8 y gana recompensas. Littio es tu cuenta global en dólares y euros con tarjeta Mastercard y rendimientos hasta 10% E.A."
+description: "Código de referido Littio FLK8 (2026): regístrate y gana recompensas. Cuenta global en dólares y euros con tarjeta Mastercard y rendimientos hasta 10% E.A."
 referralCode: "FLK8"
 referralUrl: "https://littio.co/descargar-app"
 benefit: "Gana recompensas al registrarte con el código FLK8 y cumplir los requisitos de la campaña"

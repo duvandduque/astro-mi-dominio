@@ -1,6 +1,6 @@
 ---
 title: "Código de referido Plenti (2026): duvan416"
-description: "Usa el código de referido de Plenti duvan416 y gana $5 USD. Plenti es tu cuenta global en dólares, pesos y euros con tarjeta multimoneda y rendimientos hasta 8,25% E.A."
+description: "Código de referido Plenti duvan416 (2026): gana $5 USD con tu primer movimiento de $100 USD. Cuenta global en dólares, pesos y euros con tarjeta multimoneda."
 referralCode: "duvan416"
 referralUrl: "https://r.plenti.com.co/duvan416"
 benefit: "Gana $5 USD con tu primer movimiento de $100 USD usando el código duvan416"
