@@ -11,6 +11,15 @@ import { SITE_TITLE } from '../consts';
 				<HeaderLink href="/">Inicio</HeaderLink>
 				<HeaderLink href="/recursos/">Recursos</HeaderLink>
 				<HeaderLink href="/about/">Sobre mí</HeaderLink>
+				<a
+					href="https://destroy.spritefusion.com/?from=badge"
+					target="_blank"
+					rel="noopener noreferrer nofollow"
+					class="destroy-link"
+					title="Easter egg: destruye una copia de este sitio (se abre en pestaña nueva)"
+				>
+					<span class="destroy-dot" aria-hidden="true"></span>Destruir
+				</a>
 			</div>
 		</div>
 		<a class="linkedin-button" href="https://www.linkedin.com/in/duvanduque/" target="_blank" rel="noreferrer" aria-label="LinkedIn Profile">
@@ -76,6 +85,25 @@ nav {
 .internal-links a.active {
 	color: var(--accent);
 	background: var(--accent-glow);
+}
+.destroy-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	border: 1px dashed var(--border-subtle);
+	font-size: 0.85rem !important;
+	opacity: 0.8;
+}
+.destroy-link:hover {
+	opacity: 1;
+	border-color: var(--border-accent);
+}
+.destroy-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 1px;
+	background: #ff5c5c;
+	box-shadow: 0 0 8px rgba(255, 92, 92, 0.8);
 }
 .linkedin-button {
 	display: inline-flex;
