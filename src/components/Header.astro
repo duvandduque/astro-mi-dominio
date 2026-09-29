@@ -12,11 +12,12 @@ import { SITE_TITLE } from '../consts';
 				<HeaderLink href="/recursos/">Recursos</HeaderLink>
 				<HeaderLink href="/about/">Sobre mí</HeaderLink>
 				<a
+					id="destroy-link"
 					href="https://destroy.spritefusion.com/?url=www.duvanduque.com"
 					target="_blank"
 					rel="noopener noreferrer nofollow"
 					class="destroy-link"
-					title="Easter egg: abre una copia destruible de duvanduque.com en pestaña nueva"
+					title="Easter egg: abre una copia destruible de esta página en pestaña nueva"
 				>
 					<span class="destroy-dot" aria-hidden="true"></span>Destruir
 				</a>
@@ -29,6 +30,16 @@ import { SITE_TITLE } from '../consts';
 		</a>
 	</nav>
 </header>
+<script>
+	const destroyLink = document.getElementById('destroy-link');
+	if (destroyLink instanceof HTMLAnchorElement) {
+		try {
+			destroyLink.href = `https://destroy.spritefusion.com/?url=${encodeURIComponent(window.location.href)}`;
+		} catch {
+			// mantiene el href por defecto (home)
+		}
+	}
+</script>
 <style>
 header {
 	position: sticky;
