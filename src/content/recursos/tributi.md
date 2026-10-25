@@ -1,13 +1,13 @@
 ---
-title: "Código de referido Tributi (2026): duvanbef4"
-description: "Usa el código de referido de Tributi duvanbef4 y obtén $30.000 de descuento en tu primera declaración de renta. Guía paso a paso para declarar renta en Colombia."
+title: "Cupón Tributi 2026: código de referido duvanbef4"
+description: "Usa el cupón Tributi 2026 (código de referido duvanbef4) y obtén $30.000 de descuento en tu primera declaración de renta. Guía paso a paso en Colombia."
 referralCode: "duvanbef4"
 referralUrl: "https://tributi.com"
 benefit: "Obtén $30.000 de descuento en tu primera declaración con el código duvanbef4"
 category: "Declaración de renta en Colombia"
 country: "Colombia"
 pubDate: "2026-07-14"
-updatedDate: "2026-09-06"
+updatedDate: "2026-10-26"
 faq:
   - q: "¿Cuál es el código de referido de Tributi?"
     a: "El código de referido de Tributi es duvanbef4. Ingrésalo al registrarte en la plataforma y recibirás $30.000 de descuento en tu primera declaración de renta."
@@ -23,7 +23,7 @@ faq:
     a: "Sí. Al sumar 3 referidos y acumular $180.000, puedes redimir el dinero en efectivo directamente en tu cuenta bancaria."
 ---
 
-**Respuesta rápida:** el código de referido de Tributi es **duvanbef4**. Ingrésalo al registrarte y obtén **$30.000 de descuento** en tu primera declaración de renta. Además, si compartes tu propio código, ganas **$60.000 por cada persona** que lo use.
+**Respuesta rápida:** el cupón Tributi 2026 es el código de referido **duvanbef4**. Ingrésalo al registrarte y obtén **$30.000 de descuento** en tu primera declaración de renta. Además, si compartes tu propio código, ganas **$60.000 por cada persona** que lo use.
 
 Si buscas **cupones Tributi 2026** o un **código de descuento Tributi**, este es el lugar correcto. El código `duvanbef4` funciona como **cupón de descuento Tributi** para nuevas cuentas este año.
 
@@ -38,7 +38,7 @@ Tributi es un emprendimiento colombiano que simplifica la elaboración y present
 - Tú ganas **$60.000** por cada persona que use tu código.
 - Al acumular **3 referidos** ($180.000 en total), puedes **redimir el dinero en efectivo** en tu cuenta bancaria.
 
-## Cómo usar el código de referido de Tributi paso a paso
+## Cómo usar el cupón o código de referido de Tributi paso a paso
 
 1. Entra a [Tributi](https://tributi.com) y crea tu cuenta.
 2. Durante el registro o al iniciar tu declaración, busca la opción de **código de referido** e ingresa `duvanbef4`.
