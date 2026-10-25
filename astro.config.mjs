@@ -10,14 +10,5 @@ export default defineConfig({
 	site: "https://www.duvanduque.com",
 	trailingSlash: "always", // normalize all URLs with trailing slash
 	integrations: [mdx(), sitemap()],
-	adapter: cloudflare({
-		platformProxy: {
-			enabled: true,
-		},
-		routes: {
-			extend: {
-				exclude: [{ pattern: "/sitemap-index.xml" }, { pattern: "/sitemap-*.xml" }],
-			},
-		},
-	}),
+	adapter: cloudflare(),
 });

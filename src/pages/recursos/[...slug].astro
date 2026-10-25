@@ -29,7 +29,7 @@ const related = allRecursos
 		const aSame = a.data.category && a.data.category === recurso.data.category ? 0 : 1;
 		const bSame = b.data.category && b.data.category === recurso.data.category ? 0 : 1;
 		if (aSame !== bSame) return aSame - bSame;
-		return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+		return b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id);
 	})
 	.slice(0, 3);
 
