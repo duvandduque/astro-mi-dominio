@@ -1,0 +1,38 @@
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Bogota"
+    open-pull-requests-limit: 5
+    versioning-strategy: "increase"
+    # Espera unos días desde la publicación antes de proponer una versión.
+    # Reduce el riesgo de adoptar una release comprometida o con regresiones.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      # Un solo PR para todos los parches de seguridad.
+      seguridad:
+        applies-to: "security-updates"
+        patterns: ["*"]
+      # Un solo PR para minors y patches; los majors quedan separados.
+      actualizaciones-menores:
+        applies-to: "version-updates"
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    labels:
+      - "dependencies"
+    ignore:
+      # TypeScript 7 es un cambio mayor (compilador nativo): migrar aparte.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
