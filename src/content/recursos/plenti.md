@@ -45,9 +45,9 @@ Es ideal para freelancers, viajeros, inversionistas y cualquiera que quiera prot
 
 ## Advertencia: usa el código y recarga el mismo mes
 
-Para que el código **duvan416** surta efecto, conviene aplicarlo y completar la recarga en el mismo mes. Si registras el código un mes y haces el primer movimiento de **$100 USD** al mes siguiente, la recompensa puede no acreditarse.
-
-Es un detalle fácil de pasar por alto porque la app no siempre lo advierte al momento del registro. Antes de fondear, confirma con el soporte de Plenti la vigencia exacta de la campaña: los montos y las condiciones pueden cambiar y no dependen de esta guía.
+> Para que el código **duvan416** surta efecto, conviene aplicarlo y completar la recarga en el mismo mes. Si registras el código un mes y haces el primer movimiento de **$100 USD** al mes siguiente, la recompensa puede no acreditarse.
+>
+> Es un detalle fácil de pasar por alto porque la app no siempre lo advierte al momento del registro. Antes de fondear, confirma con el soporte de Plenti la vigencia exacta de la campaña: los montos y las condiciones pueden cambiar y no dependen de esta guía.
 
 ## ¿Vale la pena Plenti?
 

@@ -111,13 +111,25 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				background: transparent;
 				color: rgb(var(--black));
 			}
+			/* Avisos dentro del artículo (blockquote): color ámbar de advertencia */
 			.prose :global(blockquote) {
 				margin: 1.5rem 0;
-				padding: 1rem 1.5rem;
-				border-left: 4px solid var(--accent);
-				background: var(--accent-glow);
+				padding: 1.25rem 1.5rem;
+				border-left: 4px solid #f59e0b;
+				background: rgba(245, 158, 11, 0.09);
 				border-radius: 0 var(--radius-md) var(--radius-md) 0;
+				box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.18);
 				color: rgb(var(--gray-light));
+				font-size: 1em;
+			}
+			.prose :global(blockquote p) {
+				margin: 0 0 0.75rem;
+			}
+			.prose :global(blockquote p:last-child) {
+				margin-bottom: 0;
+			}
+			.prose :global(blockquote strong) {
+				color: #fbbf24;
 			}
 			.prose :global(a) {
 				color: var(--accent);
