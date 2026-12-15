@@ -1,0 +1,55 @@
+name: Uptime
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: sitio arriba
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar www.duvanduque.com
+        id: check
+        run: |
+          code=$(curl -s -o /tmp/body -w "%{http_code}" -m 20 https://www.duvanduque.com/ || true)
+          if [ "$code" != "200" ]; then
+            code=$(curl -s -o /tmp/body -w "%{http_code}" -m 20 http://www.duvanduque.com/ || true)
+          fi
+          if ! grep -q "Duvan Duque" /tmp/body; then code="000"; fi
+          echo "HTTP=$code" >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "200" ]; then
+            echo "SITIO CAIDO (HTTP $code)"
+            exit 1
+          fi
+
+      - name: Abrir incidencia si esta caido
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="🔴 Sitio caído: www.duvanduque.com"
+          existente=$(gh issue list --search "$titulo" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$existente" ]; then
+            gh issue create --title "$titulo" --body "La comprobación automática (workflow Uptime) detectó que el sitio no responde 200. Revisar GitHub Pages y el DNS en Cloudflare."
+          else
+            gh issue comment "$existente" --body "Sigue caído en la comprobación automática."
+          fi
+
+      - name: Cerrar incidencia si se recupero
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="🔴 Sitio caído: www.duvanduque.com"
+          existente=$(gh issue list --search "$titulo" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existente" ]; then
+            gh issue comment "$existente" --body "✅ El sitio responde 200 de nuevo. Incidencia cerrada automáticamente."
+            gh issue close "$existente"
+          fi
