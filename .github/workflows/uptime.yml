@@ -37,9 +37,9 @@ jobs:
           titulo="🔴 Sitio caído: www.duvanduque.com"
           existente=$(gh issue list -R "$GITHUB_REPOSITORY" --search "$titulo" --state open --json number --jq '.[0].number // empty')
           if [ -z "$existente" ]; then
-            gh issue create -R "$GITHUB_REPOSITORY" --title "$titulo" --body "La comprobación automática (workflow Uptime) detectó que el sitio no responde 200. Revisar GitHub Pages y el DNS en Cloudflare."
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$titulo" --body "@${{ github.repository_owner }} 🚨 La comprobación automática (workflow Uptime) detectó que el sitio no responde 200. Revisar GitHub Pages y el DNS en Cloudflare."
           else
-            gh issue comment "$existente" -R "$GITHUB_REPOSITORY" --body "Sigue caído en la comprobación automática."
+            echo "Ya existe una incidencia abierta; no se comenta de nuevo para no saturar las notificaciones."
           fi
 
       - name: Cerrar incidencia si se recupero
