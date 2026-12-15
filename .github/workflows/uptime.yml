@@ -35,11 +35,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           titulo="🔴 Sitio caído: www.duvanduque.com"
-          existente=$(gh issue list --search "$titulo" --state open --json number --jq '.[0].number // empty')
+          existente=$(gh issue list -R "$GITHUB_REPOSITORY" --search "$titulo" --state open --json number --jq '.[0].number // empty')
           if [ -z "$existente" ]; then
-            gh issue create --title "$titulo" --body "La comprobación automática (workflow Uptime) detectó que el sitio no responde 200. Revisar GitHub Pages y el DNS en Cloudflare."
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$titulo" --body "La comprobación automática (workflow Uptime) detectó que el sitio no responde 200. Revisar GitHub Pages y el DNS en Cloudflare."
           else
-            gh issue comment "$existente" --body "Sigue caído en la comprobación automática."
+            gh issue comment "$existente" -R "$GITHUB_REPOSITORY" --body "Sigue caído en la comprobación automática."
           fi
 
       - name: Cerrar incidencia si se recupero
@@ -48,8 +48,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           titulo="🔴 Sitio caído: www.duvanduque.com"
-          existente=$(gh issue list --search "$titulo" --state open --json number --jq '.[0].number // empty')
+          existente=$(gh issue list -R "$GITHUB_REPOSITORY" --search "$titulo" --state open --json number --jq '.[0].number // empty')
           if [ -n "$existente" ]; then
-            gh issue comment "$existente" --body "✅ El sitio responde 200 de nuevo. Incidencia cerrada automáticamente."
-            gh issue close "$existente"
+            gh issue comment "$existente" -R "$GITHUB_REPOSITORY" --body "✅ El sitio responde 200 de nuevo. Incidencia cerrada automáticamente."
+            gh issue close "$existente" -R "$GITHUB_REPOSITORY"
           fi
