@@ -1,13 +1,13 @@
 ---
 title: "Código de referido Littio 2026: invitación FLK8"
-description: "Código de referido o invitación de Littio FLK8 (2026): regístrate, participa en las recompensas vigentes y usa tu cuenta global en dólares y euros con tarjeta Mastercard."
+description: "Código de referido Littio FLK8 (2026): gana recompensas de bienvenida al registrarte con el código FLK8 y cumplir los requisitos de la campaña. Cuenta global en dólares y euros con tarjeta Mastercard."
 referralCode: "FLK8"
 referralUrl: "https://littio.co/descargar-app"
 benefit: "Gana recompensas al registrarte con el código FLK8 y cumplir los requisitos de la campaña"
 category: "Cuenta global y tarjeta"
 country: "Colombia"
 pubDate: "2026-07-15"
-updatedDate: "2026-10-26"
+updatedDate: "2026-12-16"
 faq:
   - q: "¿Cuál es el código de referido de Littio?"
     a: "El código de referido de Littio es FLK8. Usa este código al registrarte en la app para participar en las recompensas de bienvenida."
