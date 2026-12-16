@@ -50,3 +50,6 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- Cloudflare Web Analytics (beacon sin cookies; funciona con hosting en GitHub Pages) -->
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4027a0982c6c4cdfa428de8153c40acc"}'></script>
