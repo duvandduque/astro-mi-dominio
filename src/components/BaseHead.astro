@@ -13,6 +13,32 @@ const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astr
 const canonicalURL = new URL(pathname === "//" ? "/" : pathname, Astro.site);
 
 const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
+
+// Entidad del sitio/autor para buscadores y agentes (SEO agentico)
+const personId = new URL('about/#persona', Astro.site).href;
+const siteJsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': personId,
+			name: 'Duvan Duque',
+			url: new URL('about/', Astro.site).href,
+			jobTitle: 'Platform Engineer',
+			description:
+				'Ingeniero de plataforma especializado en MLOps, DataOps e infraestructura de datos multicloud.',
+			sameAs: ['https://www.linkedin.com/in/duvanduque/'],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': new URL('#sitio', Astro.site).href,
+			name: 'Duvan Duque',
+			url: new URL('/', Astro.site).href,
+			inLanguage: 'es',
+			author: { '@id': personId },
+		},
+	],
+};
 ---
 
 <!-- Global Metadata -->
@@ -50,6 +76,10 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- llms.txt: contexto del sitio para agentes/LLM -->
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+<script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
 
 <!-- Cloudflare Web Analytics (beacon sin cookies; funciona con hosting en GitHub Pages) -->
 <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4027a0982c6c4cdfa428de8153c40acc"}'></script>

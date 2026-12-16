@@ -16,7 +16,10 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 		...recursos.map((r) => {
 			const url = new URL(`recursos/${r.id}/`, site).href;
-			const codigo = r.data.referralCode ? ` Código: ${r.data.referralCode}.` : '';
+			const codigo =
+				r.data.referralCode && !r.data.description.includes(r.data.referralCode)
+					? ` Código: ${r.data.referralCode}.`
+					: '';
 			return `- [${r.data.title}](${url}): ${r.data.description}${codigo}`;
 		}),
 		'',
