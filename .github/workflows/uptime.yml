@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pages: write
 
 jobs:
   check:
@@ -28,6 +29,13 @@ jobs:
             echo "SITIO CAIDO (HTTP $code)"
             exit 1
           fi
+
+      - name: Activar HTTPS si el certificado ya existe
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/pages" -F https_enforced=true > /dev/null 2>&1 && echo "HTTPS activado" || echo "Certificado aun no emitido; se reintenta en la proxima corrida"
 
       - name: Abrir incidencia si esta caido
         if: failure()
