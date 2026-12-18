@@ -1,6 +1,6 @@
 ---
-title: "Código de referido Suno (2026): TZK4H"
-description: "Código de referido Suno TZK4H (2026): recibe un bono del 0,5% en uWatt con tu primera compra de pWatt. Invierte en energía solar real de Colombia."
+title: "Código de referido Suno Finance (2026): TZK4H"
+description: "Suno Finance TZK4H (2026): usa el código de referido Suno y recibe 0,5% de bono en uWatt con tu primera compra de pWatt. Energía solar real en Colombia, antes Unergy."
 referralCode: "TZK4H"
 referralUrl: "https://suno.finance/es"
 benefit: "Recibe un bono del 0,5% en uWatt con tu primera compra de pWatt usando el código TZK4H"
@@ -17,6 +17,8 @@ faq:
     a: "Es el token con el que se financia la construcción de cada proyecto solar específico. Cuando la planta entra en operación comercial, el proyecto pasa a la Reserva de Suno y los inversionistas reciben uWatt."
   - q: "¿Qué es uWatt?"
     a: "Es un dólar digital con precio objetivo de $1, respaldado por la Reserva: plantas solares en operación más un tramo de liquidez. Puedes mantenerlo, o hacer staking para recibir c-uWatt, una participación cuyo valor en uWatt crece con el rendimiento variable del portafolio."
+  - q: "¿Suno Finance es confiable?"
+    a: "Suno publica sus contratos (auditados por Nethermind), la metodología de valoración y los datos de producción de cada planta en la Reserva, visibles onchain. Aun así, el rendimiento es variable, el pWatt asume riesgo de construcción y las redenciones dependen de liquidez, límites, comisiones y elegibilidad: no es un producto garantizado."
   - q: "¿Cuánto gana quien invita con el código TZK4H?"
     a: "El programa paga el 2% de la primera compra de pWatt de cada persona que se une con tu código, en uWatt a 1 uWatt = 1 USD, en liquidaciones periódicas y sin fecha garantizada. El programa puede cambiar o suspenderse, y a cada recompensa se le aplican los porcentajes y topes vigentes cuando se calcula."
   - q: "¿Cuándo recibo mi bono del 0,5%?"
@@ -25,13 +27,17 @@ faq:
 
 **Respuesta rápida:** regístrate en [Suno](https://suno.finance/es) con el código **TZK4H** y recibe un **bono del 0,5% en uWatt** con tu primera compra de **pWatt**. Suno (antes Unergy) conecta paneles solares reales en Colombia con capital onchain: financias plantas, las plantas venden electricidad, y ese ingreso respalda el dólar digital uWatt.
 
-## ¿Qué es Suno?
+## ¿Qué es Suno Finance? Energía solar real en Colombia
 
-Suno construye y financia **proyectos de energía solar** y convierte el portafolio resultante en activos digitales. Las plantas son reales —están en Colombia, como Uruaco (Atlántico) y Baraya (Sucre)—, venden electricidad bajo contratos de largo plazo y los ingresos llegan en stablecoins a la **Reserva** del protocolo.
+Suno Finance —antes Unergy— permite invertir en **energía solar** real: construye y financia **proyectos de energía solar** y convierte el portafolio resultante en activos digitales. Las plantas son reales —están en Colombia, como Uruaco (Atlántico) y Baraya (Sucre)—, venden electricidad bajo contratos de largo plazo y los ingresos llegan en stablecoins a la **Reserva** del protocolo.
 
 - **Infraestructura productiva, no promesas:** puedes explorar cada planta, su producción y sus datos en la reserva pública.
 - **Contratos auditados por Nethermind**, con metodología de valoración, estructura legal y gestión de riesgo documentadas y abiertas.
 - **Rendimiento variable:** el ingreso depende de la producción real de las plantas; la distribución entre reforzar la reserva y repartir rendimiento a quienes hacen staking se ajusta al nivel de respaldo.
+
+## Suno y Unergy: el cambio de nombre
+
+La plataforma operaba antes como **Unergy**; hoy su casa es [suno.finance](https://suno.finance/es) y los dominios viejos de Unergy ya no están operativos. Si tenías cuenta o tokens de la etapa anterior, confirma tu acceso y elegibilidad dentro de Suno antes de invertir de nuevo.
 
 ## pWatt, uWatt y c-uWatt, en simple
 
@@ -52,6 +58,10 @@ Salir del staking y redimir uWatt por stablecoins son operaciones diferentes: la
 ## Condiciones del programa de referidos
 
 > Actualmente ganas **2%** de la primera compra de pWatt de cada persona que se une con tu código, y esa persona recibe **0,5%**. Las recompensas se calculan en dólares y se pagan en **uWatt (1 uWatt = 1 USD)**, en **liquidaciones periódicas y sin fecha garantizada**. El programa puede cambiar o suspenderse, y a cada recompensa se le aplican los porcentajes y topes vigentes cuando se calcula.
+
+## ¿Suno Finance es confiable? Seguridad y riesgos
+
+Lo verificable: los contratos del protocolo fueron auditados por **Nethermind**, y Suno publica la metodología de valoración, la estructura legal y los datos de producción de cada planta en la Reserva. También es público el otro lado: el rendimiento es **variable** (no fijo), el pWatt asume riesgo de construcción y las redenciones dependen de la liquidez, los límites, las comisiones y la elegibilidad. Que sea transparente no lo hace garantizado: invierte solo lo que entiendas.
 
 ## ¿Vale la pena Suno?
 
